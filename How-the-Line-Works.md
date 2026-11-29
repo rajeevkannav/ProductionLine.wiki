@@ -6,7 +6,7 @@ Every delivery runs the same four stages; only the verify jobs differ.
 
 | Job | What it does | Notes |
 | :--- | :--- | :--- |
-| `intake` | Reads the issue (or the locally built PR's `mogra/issue-<N>-<stack>` branch), routes it to a stack, labels it `stack:<id>` + `mogra:active`. | Fails with a clear error if the stack or deploy target belongs to a different delivery. Skips `mogra:epic` issues and newly opened `mogra:queued` ones. |
+| `intake` | Reads the issue (or the locally built PR's `mogra/issue-<N>-<stack>` branch), routes it to a stack, labels it `stack:<id>` + `mogra:active`. | Fails with a clear error if the stack or deploy target belongs to a different delivery. Skips `mogra:epic` issues and newly opened `mogra:queued` ones. Only issues written by someone with write access (owner, member, collaborator) start it. |
 | `discover-spec-build` | Cloud builds: runs the configured harness on branch `mogra/issue-<N>-<stack>` and opens the PR. | With `runtime.build: local` it only picks up the PR you built locally. |
 | `verify-<profile>` | Checks out the PR in a fresh runner and runs the gates the builder cannot touch. | `node-spa`, `rails-pg`, `android-apk`, `ios-xcode` |
 | `deploy` | Squash-merges, deploys, comments the result on the issue, starts the next chained issue. | Pages, Railway, Render or mobile artifacts |
